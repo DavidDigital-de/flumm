@@ -59,9 +59,11 @@ jobs:
           cp "out/FLUMM-v$V-debug.apk" out/FLUMM.apk
           echo "TAG=v$V-build$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
+        continue-on-error: true   # Speicher voll darf das Release nicht verhindern
         with:
           name: FLUMM-Android
           path: out/*
+          retention-days: 2
       - name: Als GitHub-Release veröffentlichen (direkter Download)
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
@@ -135,9 +137,11 @@ jobs:
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" $AUTH
           echo "Build wurde an App Store Connect / TestFlight übertragen."
       - uses: actions/upload-artifact@v4
+        continue-on-error: true   # Speicher voll darf das Release nicht verhindern
         with:
           name: FLUMM-iOS
           path: out/*
+          retention-days: 2
       - name: IPA ans Release hängen
         if: github.ref == 'refs/heads/main'
         run: |
