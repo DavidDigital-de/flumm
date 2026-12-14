@@ -1,5 +1,11 @@
 # Changelog – FLUMM
 
+## v0.34.0 · Build 73
+- Wetter: Wind (Stärke 1–3, wirkt im Flug auf Spieler, Geist und Zielhilfe), Regen (rutschige Landung), Schnee (−7 % Sprungkraft); deterministisch je Level / Endlos-Block / Tag / Duell-Seed; Anzeige oben rechts, Hilfe-Abschnitt
+- Zielen: CHARGE_T 1,15 → 1,35 s
+- Kamera: aktuelle und nächste Insel immer im Bild, dynamischer Zoom bis 0,7
+- AdMob-Banner (adaptiv, unten) auf allen Bildschirmen; Oberflächen rücken um die Bannerhöhe nach oben; Banner-ID noch offen (bis dahin Google-Testbanner)
+
 ## v0.33.1 · Build 72
 - Play Spiele: Ergebnisse per submitScoreImmediate (mit Tag) und Bestätigung; bei 26502 CLIENT_RECONNECT_REQUIRED einmal signIn() und erneut senden
 
