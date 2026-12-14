@@ -290,7 +290,7 @@ public class PlayGamesPlugin extends Plugin {
         if (!ready || id == null) { call.reject("missing"); return; }
         PlayGames.getLeaderboardsClient(getActivity()).loadLeaderboardMetadata(id, true)
             .addOnSuccessListener(d -> { try { JSObject r = new JSObject(); Leaderboard lb = d.get();
-                r.put("name", lb != null ? lb.getDisplayName() : null); d.release(); call.resolve(r);
+                r.put("name", lb != null ? lb.getDisplayName() : null); call.resolve(r);
               } catch (Exception e) { call.reject(err(e)); } })
             .addOnFailureListener(e -> call.reject(err(e)));
     }
