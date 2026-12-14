@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.36.1 · Build 76
+- AdMob: echte Banner-ID (ca-app-pub-8873350241195536/7756376409) statt Google-Testbanner
+
 ## v0.36.0 · Build 75
 - Freundes-Duelle nach KIPPWERK-Vorlage: ⚔️ beim Freund startet sofort eine neue Strecke; danach Herausforderung im Posteingang des Freundes mit „Annehmen“ / „Ablehnen“ und Restlaufzeit
 - Genau ein Versuch pro Spieler, keine Rettung per Video; „Nochmal“ und Duell-Code bei Freundes-Duellen ausgeblendet; Abbruch und erneutes Annehmen zählt als verloren
