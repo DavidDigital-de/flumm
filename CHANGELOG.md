@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.37.1 · Build 78
+- Banner-Abstand (--adb) auch für Level-Karte (#sheet), Weltkarte (#mapscroll), Einstellungen (.setp max-height), Toast und Hinweis
+
 ## v0.37.0 · Build 77
 - Wetter zurückgenommen: Regen und Schnee entfernt, nur noch Wind (Stärke 1–3, links/rechts); wxMake liefert immer Wind, gleiche Häufigkeit wie bisher Wetter insgesamt
 - Hilfe-Abschnitt „Wetter“ → „Wind“ (DE/EN)
