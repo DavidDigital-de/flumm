@@ -1,5 +1,12 @@
 # Changelog – FLUMM
 
+## v0.38.0 · Build 79
+- Einstellungen nach KIPPWERK-Vorbild: Gruppen (Spiel, Google Play Spiele, Unterstützen, Weitere Apps von david.digital, Hilfe & Rechtliches, Spielstand) als Karten mit Symbol-Kacheln, Untertiteln und Pfeilen
+- Unterstützen: Flumm bewerten (Play Store), Flumm teilen (Store-Link)
+- Weitere Apps: KIPPWERK „Im Play Store“ (de.daviddigital.kippwerk), DREHWERK und Frieda räumt auf „Demnächst verfügbar“, Alle Apps (Play-Store-Suche pub:david.digital)
+- Hilfe & Rechtliches: Was ist neu? (zurück zu den Einstellungen), Hilfe, Tutorial, Problem melden (E-Mail mit Fehlerprotokoll), Feedback geben (5 Fragen, Versand per E-Mail), Datenschutz-Einstellungen (Werbung), Datenschutzerklärung, Nutzungsbedingungen, Daten löschen
+- Übersetzungen DE/EN
+
 ## v0.37.1 · Build 78
 - Banner-Abstand (--adb) auch für Level-Karte (#sheet), Weltkarte (#mapscroll), Einstellungen (.setp max-height), Toast und Hinweis
 
