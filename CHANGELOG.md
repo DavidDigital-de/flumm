@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.38.1 · Build 80
+- Tutorial-Ebene (#tut) endet über dem Werbebanner (bottom: --adb); Tutorial-Kasten und Knöpfe bleiben sichtbar
+
 ## v0.38.0 · Build 79
 - Einstellungen nach KIPPWERK-Vorbild: Gruppen (Spiel, Google Play Spiele, Unterstützen, Weitere Apps von david.digital, Hilfe & Rechtliches, Spielstand) als Karten mit Symbol-Kacheln, Untertiteln und Pfeilen
 - Unterstützen: Flumm bewerten (Play Store), Flumm teilen (Store-Link)
