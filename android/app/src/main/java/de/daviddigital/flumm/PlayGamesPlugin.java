@@ -25,6 +25,12 @@ import com.getcapacitor.JSArray;
 import com.google.android.gms.common.api.ResolvableApiException;
 import com.google.android.gms.games.Player;
 import com.google.android.gms.games.PlayerBuffer;
+import com.google.android.gms.games.leaderboard.LeaderboardBuffer;
+import com.google.android.gms.games.achievement.AchievementBuffer;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanner;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
 /** Kleine eigene Brücke zu Google Play Spiele (PGS v2): Anmeldung und Bestenlisten. */
 @CapacitorPlugin(name = "PlayGames")
@@ -258,4 +264,61 @@ public class PlayGamesPlugin extends Plugin {
     }
 
     private void open(Intent i) { getActivity().startActivityForResult(i, 9004); }
+
+    private static String err(Exception e) {
+        return (e instanceof ApiException ? "Code " + ((ApiException) e).getStatusCode() + " – " : "") + e.getClass().getSimpleName() + ": " + e.getMessage();
+    }
+
+    /** QR-Code mit Googles Code-Scanner lesen (keine Kamera-Berechtigung nötig). */
+    @PluginMethod
+    public void scanQr(PluginCall call) {
+        try {
+            GmsBarcodeScannerOptions o = new GmsBarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_QR_CODE).enableAutoZoom().build();
+            GmsBarcodeScanner sc = GmsBarcodeScanning.getClient(getActivity(), o);
+            sc.startScan()
+                .addOnSuccessListener(b -> { JSObject r = new JSObject(); r.put("text", b.getRawValue()); call.resolve(r); })
+                .addOnCanceledListener(() -> { JSObject r = new JSObject(); r.put("cancelled", true); call.resolve(r); })
+                .addOnFailureListener(e -> call.reject(err(e)));
+        } catch (Exception e) { call.reject(err(e)); }
+    }
+
+    /** Diagnose: kennt der Server die Bestenliste? (Metadaten, ohne Ergebnisse) */
+    @PluginMethod
+    public void lbMeta(PluginCall call) {
+        String id = call.getString("leaderboardId");
+        if (!ready || id == null) { call.reject("missing"); return; }
+        PlayGames.getLeaderboardsClient(getActivity()).loadLeaderboardMetadata(id, true)
+            .addOnSuccessListener(d -> { try { JSObject r = new JSObject(); Leaderboard lb = d.get();
+                r.put("name", lb != null ? lb.getDisplayName() : null); d.release(); call.resolve(r);
+              } catch (Exception e) { call.reject(err(e)); } })
+            .addOnFailureListener(e -> call.reject(err(e)));
+    }
+
+    /** Diagnose: alle Bestenlisten des Spiels laden. */
+    @PluginMethod
+    public void lbAll(PluginCall call) {
+        if (!ready) { call.reject("missing"); return; }
+        PlayGames.getLeaderboardsClient(getActivity()).loadLeaderboardMetadata(true)
+            .addOnSuccessListener(d -> { try { JSArray a = new JSArray(); LeaderboardBuffer b = d.get();
+                if (b != null) { for (Leaderboard l : b) a.put(l.getLeaderboardId() + " " + l.getDisplayName()); b.release(); }
+                JSObject r = new JSObject(); r.put("list", a); call.resolve(r);
+              } catch (Exception e) { call.reject(err(e)); } })
+            .addOnFailureListener(e -> call.reject(err(e)));
+    }
+
+    /** Diagnose: Erfolge vom Server laden und Spieler abfragen. */
+    @PluginMethod
+    public void achInfo(PluginCall call) {
+        if (!ready) { call.reject("missing"); return; }
+        PlayGames.getAchievementsClient(getActivity()).load(true)
+            .addOnSuccessListener(d -> { try { int n = 0, u = 0; AchievementBuffer b = d.get();
+                if (b != null) { for (com.google.android.gms.games.achievement.Achievement x : b) { n++; if (x.getState() == com.google.android.gms.games.achievement.Achievement.STATE_UNLOCKED) u++; } b.release(); }
+                JSObject r = new JSObject(); r.put("total", n); r.put("unlocked", u);
+                PlayGames.getPlayersClient(getActivity()).getCurrentPlayer()
+                  .addOnSuccessListener(p -> { r.put("player", p.getDisplayName()); r.put("pid", p.getPlayerId()); call.resolve(r); })
+                  .addOnFailureListener(e -> { r.put("player", err(e)); call.resolve(r); });
+              } catch (Exception e) { call.reject(err(e)); } })
+            .addOnFailureListener(e -> call.reject(err(e)));
+    }
 }

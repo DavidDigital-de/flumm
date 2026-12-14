@@ -16,12 +16,12 @@ jobs:
     env:
       HAS_KEY: ${{ secrets.FLUMM_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -58,7 +58,7 @@ jobs:
           V=$(node -p "require('./package.json').version")
           cp "out/FLUMM-v$V-debug.apk" out/FLUMM.apk
           echo "TAG=v$V-build$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle)" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         continue-on-error: true   # Speicher voll darf das Release nicht verhindern
         with:
           name: FLUMM-Android
@@ -83,8 +83,8 @@ jobs:
     env:
       HAS_ASC: ${{ secrets.ASC_KEY_P8_BASE64 != '' && secrets.IOS_TEAM_ID != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -136,7 +136,7 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/FLUMM.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" $AUTH
           echo "Build wurde an App Store Connect / TestFlight übertragen."
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         continue-on-error: true   # Speicher voll darf das Release nicht verhindern
         with:
           name: FLUMM-iOS

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flumm – Einladung</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;color:#2A2540;background:linear-gradient(#BDE6FF,#F4FAFF 360px);min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:28px 18px 50px;text-align:center}
+.card{background:#fff;border:3px solid #3A3558;border-radius:22px;padding:22px 20px;box-shadow:0 6px 0 #3A3558}
+img{width:96px;height:96px;border-radius:24px;border:3px solid #3A3558}
+h1{font-size:26px;margin:12px 0 6px}
+.code{display:inline-block;font-size:30px;font-weight:800;letter-spacing:4px;background:#FFF4C9;border:3px solid #3A3558;border-radius:14px;padding:4px 14px;margin:6px 0}
+.btn{display:block;margin:14px auto 0;max-width:300px;padding:13px 16px;border:3px solid #3A3558;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none;color:#fff;background:#4CC38A;box-shadow:0 4px 0 #3A3558;cursor:pointer}
+.btn.y{background:#FFD54A;color:#2A2540}
+ol{text-align:left;padding-left:22px}.small{font-size:14px;color:#5B5675}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<img src="flumm-icon.png" alt="Flumm">
+<div id="fr" hidden>
+ <h1 data-de="Du wurdest zu Flumm eingeladen!" data-en="You've been invited to Flumm!"></h1>
+ <p data-de="Freundescode:" data-en="Friend code:"></p>
+ <div class="code" id="frc"></div>
+ <ol>
+  <li data-de="Flumm aus dem Play Store installieren." data-en="Install Flumm from the Play Store."></li>
+  <li data-de="In Flumm im Menü auf 👥 tippen." data-en="In Flumm, tap 👥 in the menu."></li>
+  <li data-de="📷 QR scannen tippen und diesen QR-Code nochmal scannen – oder den Code oben eintippen." data-en="Tap 📷 Scan QR and scan this QR code again – or type in the code above."></li>
+ </ol>
+</div>
+<div id="du" hidden>
+ <h1 data-de="Duell-Herausforderung!" data-en="Duel challenge!"></h1>
+ <p id="dut"></p>
+ <ol>
+  <li data-de="Flumm aus dem Play Store installieren." data-en="Install Flumm from the Play Store."></li>
+  <li data-de="In Flumm: Modi → Duell → 📷 QR scannen und diesen QR-Code scannen." data-en="In Flumm: Modes → Duel → 📷 Scan QR and scan this QR code."></li>
+  <li data-de="Oder Code kopieren und unter „Code von Freund“ einfügen." data-en="Or copy the code and paste it under “Code from a friend”."></li>
+ </ol>
+ <button class="btn y" id="copy" data-de="Duell-Code kopieren" data-en="Copy duel code"></button>
+</div>
+<div id="none">
+ <h1>Flumm</h1>
+ <p data-de="Spring. Glibber. Gewinne. – Das Hüpf-Spiel mit deinem eigenen Flumm." data-en="Jump. Wobble. Win. – The bouncing game with your very own Flumm."></p>
+</div>
+<a class="btn" href="https://play.google.com/store/apps/details?id=de.daviddigital.flumm" data-de="Flumm im Play Store" data-en="Flumm on Google Play"></a>
+<p class="small" style="margin-top:16px" data-de="Flumm ist kostenlos für Android." data-en="Flumm is free for Android."></p>
+</div>
+<p class="small"><a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy"></a></p>
+</main>
+<script>
+(function(){
+ var en=!/^de/i.test(navigator.language||'de');document.documentElement.lang=en?'en':'de';
+ document.querySelectorAll('[data-de]').forEach(function(e){e.textContent=e.getAttribute(en?'data-en':'data-de');});
+ var q=new URLSearchParams(location.search),f=(q.get('f')||'').toUpperCase().replace(/[^0-9A-Z]/g,''),h=location.hash.slice(1);
+ try{h=decodeURIComponent(h);}catch(e){}
+ if(h.indexOf('F1.')===0){
+  document.getElementById('du').hidden=false;document.getElementById('none').hidden=true;
+  try{var b=h.slice(3).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var o=JSON.parse(decodeURIComponent(escape(atob(b))));
+   var n=String(o.n||'').slice(0,12),t=(o.t/100).toFixed(1);
+   var p=document.getElementById('dut');p.textContent=(en?n+' ran the course in '+t+' s. Can you beat that?':n+' ist die Strecke in '+t.replace('.',',')+' s gelaufen. Schaffst du das schneller?');}catch(e){}
+  document.getElementById('copy').onclick=function(){var btn=this;navigator.clipboard.writeText(h).then(function(){btn.textContent=en?'Copied!':'Kopiert!';});};
+ }else if(f.length===6){
+  document.getElementById('fr').hidden=false;document.getElementById('none').hidden=true;document.getElementById('frc').textContent=f;
+ }
+})();
+</script>
+</body>
+</html>

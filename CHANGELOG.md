@@ -1,5 +1,13 @@
 # Changelog – FLUMM
 
+## v0.35.0 · Build 74
+- QR-Codes für Freunde: QR (Link `q.html?f=CODE`) auf der Freunde-Seite, Knopf „📷 QR scannen“ (Google Code Scanner, ohne Kamera-Berechtigung, nur Android-App); Code-Eingabe bleibt; Teilen-Text enthält den Link
+- QR-Codes für Duelle: Duell-/Revanche-Code als QR auf dem Ergebnis-Bildschirm (Link `q.html#F1…`), „📷 QR scannen“ im Duell-Menü; Scan erkennt Freundes- und Duell-Codes überall
+- Neue Landingpage `q.html` (Einladung bzw. Duell-Herausforderung mit Play-Store-Link) und `flumm-icon.png`
+- QR-Erzeugung: qrcode-generator 1.4.4 (Kazuhiko Arase, MIT) eingebettet
+- Plugin: scanQr, lbMeta, lbAll, achInfo; „Google Play Spiele – Prüfen“ zeigt Spieler, Erfolge vom Server und ob der Server die Bestenlisten-IDs kennt
+- Build: GitHub Actions auf aktuelle Versionen (Node-24-fähig)
+
 ## v0.34.0 · Build 73
 - Wetter: Wind (Stärke 1–3, wirkt im Flug auf Spieler, Geist und Zielhilfe), Regen (rutschige Landung), Schnee (−7 % Sprungkraft); deterministisch je Level / Endlos-Block / Tag / Duell-Seed; Anzeige oben rechts, Hilfe-Abschnitt
 - Zielen: CHARGE_T 1,15 → 1,35 s
