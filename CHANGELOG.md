@@ -1,5 +1,9 @@
 # Changelog – FLUMM
 
+## v0.37.0 · Build 77
+- Wetter zurückgenommen: Regen und Schnee entfernt, nur noch Wind (Stärke 1–3, links/rechts); wxMake liefert immer Wind, gleiche Häufigkeit wie bisher Wetter insgesamt
+- Hilfe-Abschnitt „Wetter“ → „Wind“ (DE/EN)
+
 ## v0.36.1 · Build 76
 - AdMob: echte Banner-ID (ca-app-pub-8873350241195536/7756376409) statt Google-Testbanner
 
