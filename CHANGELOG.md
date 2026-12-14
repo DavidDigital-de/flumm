@@ -1,5 +1,14 @@
 # Changelog – FLUMM
 
+## v0.36.0 · Build 75
+- Freundes-Duelle nach KIPPWERK-Vorlage: ⚔️ beim Freund startet sofort eine neue Strecke; danach Herausforderung im Posteingang des Freundes mit „Annehmen“ / „Ablehnen“ und Restlaufzeit
+- Genau ein Versuch pro Spieler, keine Rettung per Video; „Nochmal“ und Duell-Code bei Freundes-Duellen ausgeblendet; Abbruch und erneutes Annehmen zählt als verloren
+- Gültigkeit 3 Tage: abgelaufene Herausforderungen werden gelöscht, der Herausforderer erhält „abgelaufen“
+- Ergebnis für beide (🏆/💀 mit beiden Zeiten); Verlierer bekommt „⚔️ Revanche“ (neues Duell, neue Strecke) – auf dem Ergebnis-Bildschirm bzw. im Posteingang
+- Siege/Niederlagen des Herausforderers werden beim Eintreffen des Ergebnisses einmalig gewertet (Erfolge, Duell-Serie, Bestenliste)
+- Hauptmenü: Karte „⚔️ X fordert dich heraus!“ bzw. Ergebnis (ersetzt den Untertitel), Tippen öffnet die Freunde-Seite; roter Punkt an 👥 wie bisher
+- Hilfe „Freunde“ (DE/EN) ergänzt
+
 ## v0.35.0 · Build 74
 - QR-Codes für Freunde: QR (Link `q.html?f=CODE`) auf der Freunde-Seite, Knopf „📷 QR scannen“ (Google Code Scanner, ohne Kamera-Berechtigung, nur Android-App); Code-Eingabe bleibt; Teilen-Text enthält den Link
 - QR-Codes für Duelle: Duell-/Revanche-Code als QR auf dem Ergebnis-Bildschirm (Link `q.html#F1…`), „📷 QR scannen“ im Duell-Menü; Scan erkennt Freundes- und Duell-Codes überall
