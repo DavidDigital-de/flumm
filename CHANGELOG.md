@@ -1,5 +1,10 @@
 # Changelog – FLUMM
 
+## v0.39.0 · Build 81
+- Wachstums-Fenster (#growPop): bei jeder neuen Stufe Name, Stufe x/6, neue Fähigkeit, Alter, Anforderungen der nächsten Stufe (Alter, Pflegepunkte mit Fortschrittsbalken) bzw. „Höchste Stufe erreicht“; erscheint sofort im Zuhause oder beim nächsten Menü/Zuhause/Karte/Modi (save.growPending), nicht im Spiel oder Tutorial
+- Duelle nur noch über Freunde: Modi → Duell öffnet die Freunde-Seite; kein Duell-/Revanche-Code und kein Duell-QR mehr; gescannte Duell-Codes werden abgelehnt; Geist bleibt
+- Hilfe „Duell“ (DE/EN) angepasst
+
 ## v0.38.1 · Build 80
 - Tutorial-Ebene (#tut) endet über dem Werbebanner (bottom: --adb); Tutorial-Kasten und Knöpfe bleiben sichtbar
 
