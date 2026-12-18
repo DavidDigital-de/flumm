@@ -1,5 +1,9 @@
 # Changelog – FLUMM
 
+## v0.39.1 · Build 82
+- Endlos-Bestenliste wie Tageslauf: Standard ist „Heute“ (nur die Läufe von heute); der lokale Eintrag zeigt den besten Lauf von heute, die Spielerzahl gilt für heute
+- Endlos-Läufe werden für die Tageswertung gespeichert (save.endDay)
+
 ## v0.39.0 · Build 81
 - Wachstums-Fenster (#growPop): bei jeder neuen Stufe Name, Stufe x/6, neue Fähigkeit, Alter, Anforderungen der nächsten Stufe (Alter, Pflegepunkte mit Fortschrittsbalken) bzw. „Höchste Stufe erreicht“; erscheint sofort im Zuhause oder beim nächsten Menü/Zuhause/Karte/Modi (save.growPending), nicht im Spiel oder Tutorial
 - Duelle nur noch über Freunde: Modi → Duell öffnet die Freunde-Seite; kein Duell-/Revanche-Code und kein Duell-QR mehr; gescannte Duell-Codes werden abgelehnt; Geist bleibt
