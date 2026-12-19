@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.39.2 · Build 83
+- „Prüfen“ (Einstellungen → Konto) sendet keinen Endlos-Rekord mehr an die Bestenliste; dadurch zeigt „Heute“ nur echte Läufe von heute mit Details
+
 ## v0.39.1 · Build 82
 - Endlos-Bestenliste wie Tageslauf: Standard ist „Heute“ (nur die Läufe von heute); der lokale Eintrag zeigt den besten Lauf von heute, die Spielerzahl gilt für heute
 - Endlos-Läufe werden für die Tageswertung gespeichert (save.endDay)
