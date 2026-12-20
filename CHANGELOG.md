@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.39.4 · Build 85
+- Beim Start und bei der Anmeldung wird an Endlos nur noch der beste Lauf von heute gesendet, nicht mehr der Allzeit-Rekord; „Heute“ zeigt damit nicht mehr den Gesamtbestwert
+
 ## v0.39.3 · Build 84
 - Tageslauf: Biom-Hinweis („🌍 …“) nach jeweils 10 Inseln entfällt; das Biom bleibt im Tageslauf durchgehend gleich
 
