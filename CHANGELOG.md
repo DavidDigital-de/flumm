@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.39.3 · Build 84
+- Tageslauf: Biom-Hinweis („🌍 …“) nach jeweils 10 Inseln entfällt; das Biom bleibt im Tageslauf durchgehend gleich
+
 ## v0.39.2 · Build 83
 - „Prüfen“ (Einstellungen → Konto) sendet keinen Endlos-Rekord mehr an die Bestenliste; dadurch zeigt „Heute“ nur echte Läufe von heute mit Details
 
